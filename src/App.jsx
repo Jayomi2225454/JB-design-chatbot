@@ -69,7 +69,7 @@ const stepsFlow = [
     type: 'multiselect', 
     tracker: 3,
     label: "Which design services do you need? (Choose all that apply)", 
-    options: ["Complete Interior Design", "Modular Kitchen", "Living Room", "Bedroom Design", "Wardrobe", "False Ceiling", "Lighting Design", "Furniture", "Bathroom", "Home Office", "Office Interior", "Commercial Interior", "3D Design Only", "Renovation", "Turnkey Interior"] 
+    options: ["Complete Interior Design", "Modular Kitchen", "Vendor", "Living Room", "Bedroom Design", "Wardrobe", "False Ceiling", "Lighting Design", "Furniture", "Bathroom", "Home Office", "Office Interior", "Commercial Interior", "3D Design Only", "Renovation", "Turnkey Interior"] 
   },
   { 
     id: 'budget', 
