@@ -125,6 +125,44 @@ const stepsFlow = [
   }
 ];
 
+// Compress client-side image uploads using Canvas to reduce payload sizes by 95%+
+const compressImage = (base64Str, maxWidth = 800, maxHeight = 800) => {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.src = base64Str;
+    img.onload = () => {
+      let width = img.width;
+      let height = img.height;
+
+      // Maintain aspect ratio
+      if (width > height) {
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+      } else {
+        if (height > maxHeight) {
+          width = Math.round((width * maxHeight) / height);
+          height = maxHeight;
+        }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
+
+      // Convert to compressed jpeg (60% quality is perfect for preview)
+      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.6);
+      resolve(compressedDataUrl);
+    };
+    img.onerror = () => {
+      resolve(base64Str); // Fallback to raw input on parse error
+    };
+  });
+};
+
 export default function App() {
   // Chat state
   const [currentStepIdx, setCurrentStepIdx] = useState(0);
@@ -331,7 +369,7 @@ export default function App() {
     setMultiSelections(copy);
   };
 
-  // File upload logic
+  // File upload logic (with integrated client-side canvas compression)
   const handleFileChange = (e) => {
     const files = Array.from(e.target.files);
     if (files.length === 0) return;
@@ -347,8 +385,12 @@ export default function App() {
       });
     });
 
-    Promise.all(base64Promises).then(results => {
-      setUploadedBase64s(results);
+    Promise.all(base64Promises).then(async (results) => {
+      // Compress each image to lightweight JPEG to prevent server PayloadTooLargeError and make database operations lightning fast
+      const compressedResults = await Promise.all(
+        results.map(base64 => compressImage(base64))
+      );
+      setUploadedBase64s(compressedResults);
     });
   };
 

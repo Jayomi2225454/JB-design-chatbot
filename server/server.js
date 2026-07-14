@@ -12,14 +12,9 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 // Initialize Supabase Client
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn('WARNING: SUPABASE_URL or SUPABASE_ANON_KEY is not defined in environment variables.');
-}
-
-const supabase = createClient(supabaseUrl || '', supabaseAnonKey || '');
+const supabaseUrl = process.env.SUPABASE_URL || 'https://ewzekndywfuuoubltzam.supabase.co';
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3emVrbmR5d2Z1dW91Ymx0emFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5NTcyNjcsImV4cCI6MjA5OTUzMzI2N30.qnbqx5w-u_78tWOp919-XCGoXyusr0RRTO_rk2hKPPs';
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 // Endpoint: Health Check
 app.get('/api/health', (req, res) => {
