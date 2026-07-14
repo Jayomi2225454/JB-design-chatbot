@@ -52,7 +52,7 @@ app.post('/api/leads', async (req, res) => {
       console.error('Supabase Insert Error:', error);
       return res.status(500).json({ error: error.message });
     }
-    return res.status(201).json(data[0]);
+    return res.status(201).json({ success: true, lead: (data && data.length > 0) ? data[0] : null });
   } catch (err) {
     console.error('Server Error:', err);
     return res.status(500).json({ error: 'Internal server error' });

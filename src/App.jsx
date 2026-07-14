@@ -275,11 +275,11 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      const data = await response.json();
       if (response.ok) {
         showToast("Lead synchronized with Supabase database!");
       } else {
-        throw new Error(data.error || "Failed to submit lead");
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || "Failed to submit lead");
       }
     } catch (err) {
       console.error("Failed to commit to Supabase server:", err);
